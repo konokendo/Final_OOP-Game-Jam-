@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace CardDuel
 {
-    /// <summary>ผู้เล่นที่เป็นคน: หยุดรอจน UI ส่งคำตอบเข้ามาทาง SubmitAction / SubmitDefense</summary>
     public sealed class HumanPlayer : Combatant
     {
         private TurnAction? _pendingAction;

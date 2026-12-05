@@ -2,7 +2,6 @@ using System;
 
 namespace CardDuel
 {
-    /// <summary>การ์ด 1 ใบ: ดาเมจคงที่ตั้งแต่ถูกสุ่มออกมา (immutable)</summary>
     public sealed class Card
     {
         public int Damage { get; }

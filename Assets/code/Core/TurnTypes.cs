@@ -4,7 +4,6 @@ namespace CardDuel
 
     public enum DefenseChoice { TakeDamage, Dodge }
 
-    /// <summary>สิ่งที่ผู้เล่นเลือกทำในเฟสใช้การ์ด</summary>
     public readonly struct TurnAction
     {
         public ActionType Type { get; }

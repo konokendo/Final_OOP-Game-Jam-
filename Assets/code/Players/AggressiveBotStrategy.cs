@@ -1,9 +1,5 @@
 namespace CardDuel
 {
-    /// <summary>
-    /// บอทสายรุก: ถ้ามีใบที่ฆ่าได้ก็ตีเลย ไม่งั้นตีใบแรงสุดที่ยังเหลือ SP สำรองไว้หลบ
-    /// ถ้าไม่มีใบให้ตีและมือไม่เต็มก็จั่ว ไม่งั้นจบเทิร์น
-    /// </summary>
     public sealed class AggressiveBotStrategy : IBotStrategy
     {
         private const int SpReserveForDodge = 2;
@@ -47,8 +43,8 @@ namespace CardDuel
         {
             int cost = GameRules.DodgeCost(incoming.Damage);
             if (!self.CanAfford(cost)) return DefenseChoice.TakeDamage;
-            if (incoming.Damage >= self.Hp) return DefenseChoice.Dodge;   // กันตาย
-            if (incoming.Damage >= 5) return DefenseChoice.Dodge;         // ใบแรง หลบ
+            if (incoming.Damage >= self.Hp) return DefenseChoice.Dodge;
+            if (incoming.Damage >= 5) return DefenseChoice.Dodge;
             return DefenseChoice.TakeDamage;
         }
     }

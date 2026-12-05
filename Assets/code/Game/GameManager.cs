@@ -4,11 +4,6 @@ using UnityEngine;
 
 namespace CardDuel
 {
-    /// <summary>
-    /// ควบคุมลำดับเกม: เริ่มเทิร์น (+SP) -> เฟสใช้การ์ด -> จบเทิร์น -> สลับฝั่ง
-    /// เมื่อมีการโจมตีจะถามฝั่งรับว่าหลบหรือรับ และจบเกมเมื่อ HP ฝ่ายใดหมด
-    /// ไม่รู้จัก UI เลย แค่ยิง event ให้คนอื่นมาฟัง
-    /// </summary>
     public class GameManager : MonoBehaviour
     {
         private const float ActionPause = 0.5f;
@@ -44,19 +39,17 @@ namespace CardDuel
 
         private IEnumerator GameLoop()
         {
-            CurrentTurn = Human;   // ผู้เล่นเริ่มก่อน
+            CurrentTurn = Human;
 
             while (true)
             {
                 Combatant actor = CurrentTurn;
                 Combatant target = actor.Opponent;
 
-                // 1) เริ่มเทิร์น +4 SP
                 actor.GainTurnSp();
                 TurnStarted?.Invoke(actor);
                 Say("--- " + actor.Name + " turn (+" + GameRules.SpPerTurn + " SP) ---");
 
-                // 2) เฟสใช้การ์ด: ทำกี่ครั้งก็ได้จนกว่าจะเลือกจบเทิร์น
                 bool turnEnded = false;
                 while (!turnEnded)
                 {
@@ -92,7 +85,6 @@ namespace CardDuel
                     }
                 }
 
-                // 3) จบเทิร์น
                 Say(actor.Name + " ends the turn.");
                 CurrentTurn = target;
             }

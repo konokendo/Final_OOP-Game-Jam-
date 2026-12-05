@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace CardDuel
 {
-    /// <summary>บอทคู่ต่อสู้: มือและกติกาเหมือนผู้เล่นทุกอย่าง ต่างแค่ตัดสินใจผ่าน IBotStrategy</summary>
     public sealed class BotPlayer : Combatant
     {
         private readonly IBotStrategy _strategy;

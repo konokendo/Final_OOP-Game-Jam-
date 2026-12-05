@@ -2,7 +2,6 @@ using System.Collections.Generic;
 
 namespace CardDuel
 {
-    /// <summary>การ์ดบนมือ ภายนอกอ่านได้อย่างเดียว แก้ไขผ่านเมธอดเท่านั้น (encapsulation)</summary>
     public sealed class Hand
     {
         private readonly List<Card> _cards = new List<Card>();

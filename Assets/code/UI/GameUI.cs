@@ -5,12 +5,6 @@ using UnityEngine.Events;
 
 namespace CardDuel
 {
-    /// <summary>
-    /// ชั้น View: สร้างหน้าจอ uGUI ด้วยโค้ด แล้วฟัง event จากตรรกะเกมเพื่ออัปเดตหน้าจอ
-    /// ส่งคำสั่งกลับไปผ่าน HumanPlayer.SubmitAction / SubmitDefense เท่านั้น ไม่แตะกติกาเอง
-    /// ข้อความเป็นภาษาอังกฤษ เพราะฟอนต์ในตัว Unity ไม่มีอักษรไทย
-    /// อยากใช้ภาษาไทย: ลากฟอนต์ไทยใส่ช่อง UiFont (ต้องเป็น Font ธรรมดา ไม่ใช่ TMP) ก่อน Init
-    /// </summary>
     public class GameUI : MonoBehaviour
     {
         private const int MaxLogLines = 14;
@@ -66,8 +60,6 @@ namespace CardDuel
             _game.GameOver -= OnGameOver;
             _game.Log -= AddLog;
         }
-
-        // ---------- event จากตรรกะเกม ----------
 
         private void OnCombatantChanged(Combatant _) { Refresh(); }
 
@@ -127,8 +119,6 @@ namespace CardDuel
             _logText.text = string.Join("\n", _logLines);
         }
 
-        // ---------- คำสั่งจากปุ่ม ----------
-
         private void OnCardClicked(Card card) { _human.SubmitAction(TurnAction.Play(card)); }
         private void OnDrawClicked() { _human.SubmitAction(TurnAction.Draw()); }
         private void OnEndTurnClicked() { _human.SubmitAction(TurnAction.End()); }
@@ -136,11 +126,9 @@ namespace CardDuel
         private void OnTakeClicked() { _human.SubmitDefense(DefenseChoice.TakeDamage); }
         private void OnRestartClicked() { _game.StartGame(); }
 
-        // ---------- อัปเดตหน้าจอ ----------
-
         private void Refresh()
         {
-            if (_humanHp == null) return;   // ยังสร้าง UI ไม่เสร็จ
+            if (_humanHp == null) return;
 
             _humanHp.Set(_human.Hp, GameRules.MaxHp);
             _humanSp.Set(_human.Sp, GameRules.MaxSp);
@@ -160,7 +148,7 @@ namespace CardDuel
             for (int i = _handRoot.childCount - 1; i >= 0; i--)
             {
                 Transform child = _handRoot.GetChild(i);
-                child.gameObject.SetActive(false);   // ออกจาก layout ทันที
+                child.gameObject.SetActive(false);
                 Destroy(child.gameObject);
             }
 
@@ -196,8 +184,6 @@ namespace CardDuel
             return new Color(0.80f, 0.20f, 0.20f);
         }
 
-        // ---------- สร้างหน้าจอ ----------
-
         private void BuildLayout()
         {
             var canvasGo = new GameObject("CardDuelCanvas", typeof(RectTransform));
@@ -216,25 +202,20 @@ namespace CardDuel
 
             NewPanel("Background", root, new Color(0.08f, 0.09f, 0.13f), Vector2.zero, Vector2.one);
 
-            // ฝั่งบอท (บน)
             _botHp = NewBar(root, "BotHp", "BOT HP", new Color(0.80f, 0.22f, 0.22f), new Vector2(0.30f, 0.91f), new Vector2(0.70f, 0.96f));
             _botSp = NewBar(root, "BotSp", "BOT SP", new Color(0.25f, 0.55f, 0.95f), new Vector2(0.30f, 0.85f), new Vector2(0.70f, 0.90f));
             _botHandText = NewText("BotHand", root, string.Empty, 28, TextAnchor.MiddleCenter, new Vector2(0.30f, 0.79f), new Vector2(0.70f, 0.84f));
 
-            // สถานะกลางจอ
             _statusText = NewText("Status", root, string.Empty, 44, TextAnchor.MiddleCenter, new Vector2(0.28f, 0.54f), new Vector2(0.78f, 0.72f));
 
-            // บันทึกเหตุการณ์ (ซ้าย)
             UnityEngine.UI.Image logPanel = NewPanel("LogPanel", root, new Color(0f, 0f, 0f, 0.35f), new Vector2(0.02f, 0.30f), new Vector2(0.26f, 0.80f));
             _logText = NewText("LogText", logPanel.transform, string.Empty, 20, TextAnchor.UpperLeft, Vector2.zero, Vector2.one);
             _logText.rectTransform.offsetMin = new Vector2(12f, 12f);
             _logText.rectTransform.offsetMax = new Vector2(-12f, -12f);
 
-            // ฝั่งผู้เล่น (ล่าง)
             _humanHp = NewBar(root, "HumanHp", "YOU HP", new Color(0.80f, 0.22f, 0.22f), new Vector2(0.30f, 0.36f), new Vector2(0.70f, 0.41f));
             _humanSp = NewBar(root, "HumanSp", "YOU SP", new Color(0.25f, 0.55f, 0.95f), new Vector2(0.30f, 0.30f), new Vector2(0.70f, 0.35f));
 
-            // มือ
             RectTransform hand = NewRect("Hand", root);
             Stretch(hand, new Vector2(0.12f, 0.02f), new Vector2(0.76f, 0.29f));
             UnityEngine.UI.HorizontalLayoutGroup layout = hand.gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
@@ -246,13 +227,11 @@ namespace CardDuel
             layout.childForceExpandHeight = false;
             _handRoot = hand;
 
-            // ปุ่มจั่วและจบเทิร์น (ขวา)
             _drawButton = NewButton("DrawButton", root, "Draw card\n(-" + GameRules.DrawCost + " SP)", new Color(0.35f, 0.35f, 0.55f),
                 new Vector2(0.80f, 0.17f), new Vector2(0.97f, 0.27f), OnDrawClicked);
             _endButton = NewButton("EndTurnButton", root, "End turn", new Color(0.55f, 0.35f, 0.35f),
                 new Vector2(0.80f, 0.04f), new Vector2(0.97f, 0.14f), OnEndTurnClicked);
 
-            // หน้าต่างเลือกหลบ/รับ
             UnityEngine.UI.Image defense = NewPanel("DefensePanel", root, new Color(0.05f, 0.05f, 0.08f, 0.96f), new Vector2(0.30f, 0.42f), new Vector2(0.70f, 0.74f));
             _defensePanel = defense.gameObject;
             _defenseText = NewText("DefenseText", defense.transform, string.Empty, 40, TextAnchor.MiddleCenter, new Vector2(0.05f, 0.52f), new Vector2(0.95f, 0.95f));
@@ -262,7 +241,6 @@ namespace CardDuel
                 new Vector2(0.52f, 0.08f), new Vector2(0.92f, 0.46f), OnTakeClicked);
             _defensePanel.SetActive(false);
 
-            // หน้าจบเกม
             UnityEngine.UI.Image over = NewPanel("GameOverPanel", root, new Color(0f, 0f, 0f, 0.80f), Vector2.zero, Vector2.one);
             _gameOverPanel = over.gameObject;
             _gameOverText = NewText("GameOverText", over.transform, string.Empty, 96, TextAnchor.MiddleCenter, new Vector2(0.2f, 0.5f), new Vector2(0.8f, 0.72f));
@@ -278,7 +256,6 @@ namespace CardDuel
             if (_font == null) _font = Font.CreateDynamicFontFromOSFont("Arial", 16);
         }
 
-        /// <summary>ถ้าในซีนไม่มี EventSystem ให้สร้าง โดยเลือกโมดูล input ให้ตรงกับโปรเจกต์ (Input System ใหม่ หรือแบบเดิม)</summary>
         private static void EnsureEventSystem()
         {
             if (UnityEngine.Object.FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>() != null) return;
@@ -296,8 +273,6 @@ namespace CardDuel
                 go.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
             }
         }
-
-        // ---------- ตัวช่วยสร้าง UI ----------
 
         private static RectTransform NewRect(string name, Transform parent)
         {
@@ -363,7 +338,6 @@ namespace CardDuel
             return new StatBar(label, fill, text);
         }
 
-        /// <summary>แถบ HP/SP: ขยับความกว้างแถบสีตามสัดส่วน และเขียนตัวเลขทับ</summary>
         private sealed class StatBar
         {
             private readonly string _title;

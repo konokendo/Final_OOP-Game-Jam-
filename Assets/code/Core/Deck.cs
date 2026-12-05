@@ -2,7 +2,6 @@ using System;
 
 namespace CardDuel
 {
-    /// <summary>กองการ์ดที่สุ่มไม่มีวันหมด: จั่วทีไรได้การ์ดใหม่ดาเมจ 1-10</summary>
     public sealed class Deck
     {
         private readonly Random _rng;

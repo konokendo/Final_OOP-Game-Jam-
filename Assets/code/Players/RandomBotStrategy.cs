@@ -2,7 +2,6 @@ using System.Collections.Generic;
 
 namespace CardDuel
 {
-    /// <summary>บอทสายมั่ว: สุ่มเลือกทุกอย่าง เหมาะเป็นโหมดง่าย</summary>
     public sealed class RandomBotStrategy : IBotStrategy
     {
         private readonly System.Random _rng = new System.Random();
